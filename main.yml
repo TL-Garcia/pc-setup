@@ -1,0 +1,70 @@
+---
+  - name: "Configure PC"
+    become: true
+    hosts: localhost
+    connection: local
+    tasks:
+      - name: "Install packages"
+        ansible.builtin.package:
+          name:
+            - git
+            # Manage ssh key for github
+            - neovim
+            - man
+            - tmux
+            - tree
+            - unzip
+            - zip
+            - firefox
+            - keepassxc
+            # Manage keepass file
+            - hyprland
+            - hyprsunset
+            - hyprlauncher
+            - hyprpaper
+            - hypridle
+            - hyprlock
+            - hyprpolkitagent
+            - xdg-desktop-portal-hyprland
+            - keyd
+            # Needs to have following config at /etc/keyd/default.conf
+            #
+            #[ids]
+            #
+            #*
+            #
+            #[main]
+            #capslock = leftmeta
+
+            - pipewire
+            - pipewire-docs
+            - wireplumber
+            - wiremix
+            - pipewire-alsa
+            - pipewire-pulse
+            - mpv
+            - cmus
+            - kitty
+            - zoxide
+            - ripgrep
+            - fd
+            - fzf
+            - gimp
+            - starship
+            # FONTS
+            - woff2-font-awesome
+            - nerd-fonts
+            - adobe-source-han-sans-otc-fonts
+            - adobe-source-han-serif-otc-fonts
+            - gnu-free-fonts
+            # Enable multilib
+            # Install graphics drivers (x64 & x32)
+            # Install steam
+          state: latest
+
+          # PROGRAMMING
+          # TODO: Install nvm
+          # TODO: Install pnpm
+
+          # git clone https://github.com/tl-garcia/dotfiles ~/.dotfiles
+          # git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
